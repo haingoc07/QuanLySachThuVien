@@ -47,7 +47,6 @@ abstract class Sach implements IThanhtien
     {
         return namXuatBan;
     }
-
      public void setNamXuatBan(int namXuatBan) 
     {
         if (namXuatBan > 0 && namXuatBan <= currentYear) 
