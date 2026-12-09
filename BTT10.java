@@ -18,8 +18,6 @@ abstract class Sach implements IThanhtien
     private String nhaXuatBan;
     protected double thanhTien;
 
-    private static int currentYear = 2026;
-    
      public String getMaSach() 
     {
         return maSach;
@@ -50,7 +48,7 @@ abstract class Sach implements IThanhtien
     }
      public void setNamXuatBan(int namXuatBan) 
     {
-        if (namXuatBan > 0 && namXuatBan <= currentYear) 
+        if (namXuatBan > 0 && namXuatBan <=2026) 
             this.namXuatBan = namXuatBan;      
         else 
             System.out.println("Nam xuat ban " + namXuatBan + " khong hop le!");
