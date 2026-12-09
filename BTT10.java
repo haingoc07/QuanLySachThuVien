@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 interface IThanhtien
 {
@@ -189,55 +190,83 @@ class SachThamKhao extends Sach
 
 class DSSach 
 {
-    private Sach[] ds = new Sach[100];
-    private int n = 0;  
+    private ArrayList<Sach> ds = new ArrayList<>();
+    private double tongtien=0;  
     public void them(Sach s) 
     {
-        if (n == ds.length) 
-            System.out.println("Danh sach da day, khong the them!");
-        else 
-        {
-            ds[n] = s;
-            n++;
-            System.out.println("Da them thanh cong!");
-        }
+        s.tinhThanhtien();
+        ds.add(s);
+        tongtien += s.getThanhTien();
+        
+        System.out.println("=>>Da them sach thanh cong!");
+        System.out.println("Tong thanh tien hien tai: " + tongtien);
     }
+
+    public double tongtiensachgk() 
+    {
+        double tongTienGK = 0;
+        for (Sach s : ds) 
+            if (s.loaiSach() == 1) 
+                tongTienGK += s.getThanhTien();
+        return tongTienGK;
+    }
+    public double tongtiensachtk() 
+    {
+        double tongTienTK = 0;
+        for (Sach s : ds) 
+            if (s.loaiSach() == 2) 
+                tongTienTK += s.getThanhTien();
+        return tongTienTK;
+    }
+    public double tongTienTatCaSach() 
+    {
+    return tongtiensachgk() + tongtiensachtk();
+    }
+
     public void xuatDS() 
     {
-        if (n == 0) 
+        if (ds.isEmpty()) 
             System.out.println("Danh sach chua co cuon sach nao!");
-        else 
-            for (int i = 0; i < n; i++) 
+        else
+        {     
+            for (int i = 0; i < ds.size(); i++) 
             {
                 System.out.println("\nCuon sach thu " + (i + 1));
-                ds[i].xuat();
+                ds.get(i).xuat();
             }
+            System.out.println("\nTong thanh tien cua sach giao khoa: " + tongtiensachgk());
+            System.out.println("Tong thanh tien cua sach tham khao: " + tongtiensachtk());
+            System.out.println("Tong thanh tien cua tat ca sach: " + tongTienTatCaSach());
+        }    
     }
     public void xoa(String ma) 
     {
         boolean daXoa = false;
-        for (int i = 0; i < n; i++) 
-            if (ds[i].getMaSach().equalsIgnoreCase(ma)) 
+        for (int i = 0; i < ds.size(); i++) 
+            if (ds.get(i).getMaSach().equalsIgnoreCase(ma)) 
             {
-                for (int j = i; j < n - 1; j++) 
-                    ds[j] = ds[j + 1];
-                n--;
+                double tienxoa= ds.get(i).getThanhTien();
+                ds.remove(i);
+                tongtien -= tienxoa;
                 daXoa = true;
-                System.out.println("=>>Da xoa sach co ma: " + ma);
+                System.out.println("Da xoa sach co ma: " + ma);
                 break;
             }
         if (daXoa == false) 
-            System.out.println("Khong tim thay ma sach " + ma + " de xoa!");
+            System.out.println("Khong tim thay ma sach " + ma + " de xoa");
     }
 
     public void capNhat(String ma) 
     {
         boolean daSua = false;
-        for (int i = 0; i < n; i++) 
-            if (ds[i].getMaSach().equalsIgnoreCase(ma)) 
+        for (int i = 0; i < ds.size(); i++) 
+            if (ds.get(i).getMaSach().equalsIgnoreCase(ma)) 
             {
+                double tienSua = ds.get(i).getThanhTien();
+                tongtien = tongtien - tienSua;
                 System.out.println("Da tim thay sach! Nhap lai thong tin moi:");
-                ds[i].nhap();
+                ds.get(i).nhap();
+                tongtien = tongtien + ds.get(i).getThanhTien();
                 daSua = true;
                 System.out.println("=>>Da cap nhat thanh cong!");
                 break;
@@ -250,25 +279,29 @@ class DSSach
     {
         int demGK = 0;
         int demTK = 0;
-        double tienGK = 0;
-        double tienTK = 0;
-        for (int i = 0; i < n; i++) 
-            if (ds[i].loaiSach() == 1) 
-            {
-                demGK++;
-                tienGK += ds[i].getThanhTien();
-            }
-            else 
-            {
-                demTK++;
-                tienTK += ds[i].getThanhTien();
-            }
-        System.out.println("\nTHONG KE THEO LOAI SACH");
-        System.out.println("Sach giao khoa: " + demGK + " cuon | Tong thanh tien: " + tienGK);
-        System.out.println("Sach tham khao: " + demTK + " cuon | Tong thanh tien: " + tienTK);
+        for(Sach s : ds) 
+        {
+           if(s instanceof SachGiaoKhoa)
+           {
+            SachGiaoKhoa sgk= (SachGiaoKhoa) s;
+            demGK++;
+           }
+           else if(s instanceof SachThamKhao)
+           {
+            SachThamKhao stk= (SachThamKhao) s;
+            demTK++;
+           }
+        }   
+        double tongTienGK = tongtiensachgk();
+        double tongTienTK = tongtiensachtk();
+        double tongTienTatCa = tongTienTatCaSach();
+        System.out.println("So luong sach giao khoa: " + demGK + " | Tong thanh tien sach giao khoa: " + tongTienGK);   
+        System.out.println("So luong sach tham khao: " + demTK + " | Tong thanh tien sach tham khao: " + tongTienTK);   
+        System.out.println("Tong so luong sach: " + (demGK + demTK) + " | Tong thanh tien tat ca sach: " + tongTienTatCa);   
     }
 }
-public class BTT10 {
+public class BTT10 
+{
      public static void main(String[] args) 
     {
         Scanner sc = new Scanner(System.in);
